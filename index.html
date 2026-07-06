@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog Barbearia</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;scroll-behavior:smooth}
+body{background:#111;color:#fff}
+header{background:linear-gradient(45deg,#000,#333);padding:30px;text-align:center}
+header h1{color:#00e5ff}
+nav{display:flex;justify-content:center;gap:20px;background:#1b1b1b;padding:15px}
+nav a{color:#fff;text-decoration:none}
+nav a:hover{color:#00e5ff}
+main{max-width:1000px;margin:auto;padding:20px}
+.card{background:#1c1c1c;border-radius:12px;overflow:hidden;margin:20px 0;box-shadow:0 0 15px #000;transition:.3s}
+.card:hover{transform:translateY(-5px)}
+.card img{width:100%;height:250px;object-fit:cover}
+.card div{padding:20px}
+button{padding:8px 15px;margin:8px 5px 0;border:0;border-radius:6px;cursor:pointer}
+.like{background:#00b894;color:#fff}
+.dislike{background:#d63031;color:#fff}
+footer{text-align:center;background:#000;padding:20px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header id="inicio">
+<h1>Blog Barbearia</h1>
+<p>Dicas, tendências e estilo masculino.</p>
+</header>
+
+<nav>
+<a href="#inicio">Início</a>
+<a href="#posts">Posts</a>
+<a href="#sobre">Sobre</a>
+<a href="#contato">Contato</a>
+</nav>
+
+<main id="posts">
+
+<div class="card">
+<img src="imagens/degrade.jpeg" alt="">
+<div>
+<h2>Corte Degradê</h2>
+<p>O degradê continua sendo um dos cortes mais pedidos nas barbearias por combinar elegância e modernidade.</p>
+<p><b>Autor:</b> Marcos</p>
+<button class="like">👍 <span>0</span></button>
+<button class="dislike">👎 <span>0</span></button>
+</div>
+</div>
+
+<div class="card">
+<img src="imagens/barba.jpeg" alt="">
+<div>
+<h2>Cuidados com a Barba</h2>
+<p>Use óleo e balm diariamente para manter a barba hidratada, alinhada e saudável.</p>
+<p><b>Autor:</b> Marcos</p>
+<button class="like">👍 <span>0</span></button>
+<button class="dislike">👎 <span>0</span></button>
+</div>
+</div>
+
+<div class="card">
+<img src="imagens/essencial.jpeg" alt="">
+<div>
+<h2>Ferramentas Essenciais</h2>
+<p>Máquinas profissionais, navalhas e tesouras de qualidade fazem toda a diferença no acabamento.</p>
+<p><b>Autor:</b> Marcos</p>
+<button class="like">👍 <span>0</span></button>
+<button class="dislike">👎 <span>0</span></button>
+</div>
+</div>
+
+<section id="sobre">
+<h2>Sobre</h2>
+<p>Blog criado para compartilhar novidades, técnicas e tendências do universo das barbearias.</p>
+</section>
+
+<section id="contato">
+<h2>Contato</h2>
+<p>Email: contato@barbearia.com</p>
+</section>
+
+</main>
+
+<footer>
+<p>© <span id="ano"></span> Marcos</p>
+</footer>
+
+<script>
+document.getElementById("ano").textContent=new Date().getFullYear();
+
+document.querySelectorAll(".card").forEach(card=>{
+let l=0,d=0,cl=false,cd=false;
+const lb=card.querySelector(".like"),
+db=card.querySelector(".dislike"),
+ls=lb.querySelector("span"),
+ds=db.querySelector("span");
+
+lb.onclick=()=>{
+if(!cl){
+l++;cl=true;
+if(cd){d--;cd=false;}
+}else{l--;cl=false;}
+ls.textContent=l;
+ds.textContent=d;
+};
+
+db.onclick=()=>{
+if(!cd){
+d++;cd=true;
+if(cl){l--;cl=false;}
+}else{d--;cd=false;}
+ls.textContent=l;
+ds.textContent=d;
+};
+});
+</script>
+
+</body>
+</html>
